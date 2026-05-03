@@ -8,12 +8,24 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var tracking = TrackingSystem()
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            HStack{
+                Text("\(tracking.score)")
+                Text(String(describing: tracking.state))
+            }
+            
+            Button("Increase Score") {
+                tracking.increaseScore()
+            }
+            Button("Decrease Score") {
+                tracking.decreaseScore()
+            }
+            Button("Reset Score") {
+                tracking.resetScore()
+            }
         }
         .padding()
     }
